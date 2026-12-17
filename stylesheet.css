@@ -1,0 +1,336 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:90px;
+}
+
+body{
+background:#071018;
+color:white;
+overflow-x:hidden;
+}
+
+header{
+position:fixed;
+top:0;
+width:100%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:20px 8%;
+background:rgba(0,0,0,.4);
+backdrop-filter:blur(15px);
+z-index:1000;
+}
+
+header h1{
+color:#00d4ff;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:25px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:600;
+}
+
+nav a:hover,
+.active-link{
+color:#00d4ff;
+}
+
+.hero{
+min-height:100vh;
+padding:120px 20px 60px;
+background:
+linear-gradient(rgba(0,0,0,.6),
+rgba(0,0,0,.7)),
+url("sap.png");
+background-size:cover;
+background-position:center;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+position:relative;
+overflow:hidden;
+}
+
+.hero-content h3{
+color:#00d4ff;
+letter-spacing:4px;
+}
+
+.hero-content h1{
+font-size:5rem;
+margin:20px 0;
+}
+
+.hero-content p{
+max-width:600px;
+margin:auto;
+}
+
+.hero-btn{
+display:inline-block;
+margin-top:30px;
+padding:15px 40px;
+border-radius:40px;
+background:#00d4ff;
+color:white;
+text-decoration:none;
+transition:.3s;
+position:relative;
+overflow:hidden;
+}
+
+.hero-btn:hover{
+background:#008cff;
+transform:translateY(-5px);
+}
+
+.plane{
+position:absolute;
+top:20%;
+left:-100px;
+font-size:3rem;
+animation:fly 10s linear infinite;
+pointer-events:none;
+}
+
+.services,
+.packages,
+.gallery,
+.contact,
+.booking{
+padding:100px 10%;
+}
+
+.about{
+padding:100px 10%;
+max-width:1000px;
+margin:auto;
+text-align:center;
+}
+
+h2{
+text-align:center;
+margin-bottom:40px;
+}
+
+.contact p{
+text-align:center;
+margin-bottom:10px;
+}
+
+.service-container,
+.package-container,
+.gallery-container{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.service-card,
+.package-card{
+background:#111c27;
+padding:25px;
+border-radius:20px;
+transition:.4s;
+}
+
+.service-card:hover,
+.package-card:hover{
+transform:translateY(-10px);
+}
+
+.package-card{
+overflow:hidden;
+padding:0;
+}
+
+.package-card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.package-card h3,
+.package-card p{
+padding:15px;
+}
+
+.package-card a{
+display:block;
+text-align:center;
+padding:15px;
+background:#00d4ff;
+text-decoration:none;
+color:white;
+position:relative;
+overflow:hidden;
+}
+
+.booking form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+.booking input,
+.booking select{
+padding:15px;
+border:none;
+border-radius:10px;
+}
+
+.submit{
+padding:15px;
+background:#00d4ff;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+position:relative;
+overflow:hidden;
+}
+
+.gallery-container img{
+width:100%;
+border-radius:15px;
+}
+
+footer{
+background:#000;
+padding:30px;
+text-align:center;
+}
+
+.whatsapp-btn{
+position:fixed;
+bottom:20px;
+right:20px;
+width:60px;
+height:60px;
+background:#25d366;
+border-radius:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+text-decoration:none;
+z-index:999;
+}
+
+/* Scroll reveal: hidden first */
+.service-card,
+.package-card,
+.gallery img,
+.about,
+.booking,
+.contact{
+opacity:0;
+transform:translateY(50px);
+transition:all .8s ease;
+}
+
+/* Scroll reveal: shown */
+.show,
+.gallery img.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.gallery-container img.show:hover{
+transform:scale(1.05);
+}
+
+.ripple{
+position:absolute;
+border-radius:50%;
+transform:scale(0);
+animation:ripple .6s linear;
+background:rgba(255,255,255,.5);
+pointer-events:none;
+}
+
+@keyframes ripple{
+to{
+transform:scale(4);
+opacity:0;
+}
+}
+
+@keyframes fly{
+from{
+left:-100px;
+}
+to{
+left:110%;
+}
+}
+
+.menu-btn{
+display:none;
+font-size:2rem;
+cursor:pointer;
+background:none;
+border:none;
+color:white;
+}
+
+@media(max-width:768px){
+
+header{
+padding:15px 5%;
+}
+
+header h1{
+font-size:1.4rem;
+}
+
+.menu-btn{
+display:block;
+}
+
+nav ul{
+display:none;
+flex-direction:column;
+position:absolute;
+top:100%;
+left:0;
+width:100%;
+background:#0e1620;
+padding:20px;
+}
+
+nav ul.active{
+display:flex;
+}
+
+.hero-content h1{
+font-size:3rem;
+}
+
+.services,
+.packages,
+.gallery,
+.contact,
+.booking,
+.about{
+padding:70px 6%;
+}
+}
